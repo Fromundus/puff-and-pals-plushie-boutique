@@ -1,23 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Storefront } from "@/components/storefront/storefront";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Puff & Pals — Kawaii Plushies & Cuddle Buddies" },
+      {
+        name: "description",
+        content: "Meet your new cuddle buddies at Puff & Pals: soft, sweet plushies, teddy bears, bunnies, and little animal friends.",
+      },
+      { property: "og:title", content: "Puff & Pals — Kawaii Plushies & Cuddle Buddies" },
+      {
+        property: "og:description",
+        content: "Discover the softest, sweetest plushies made to bring a little happiness to your everyday.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <Storefront />;
 }
